@@ -46,6 +46,14 @@ namespace Umbraco.Commerce.PaymentProviders.Opayo
             return ctx.Settings.ContinueUrl.ReplacePlaceHolders(ctx.Order);
         }
 
+        // Nothing to close at Opayo: when the shopper clicks Opayo's Cancel button, Opayo cancels the transaction itself
+        // before redirecting to the cancel URL (OpayoServerClient.HandleCallback answers its ABORT notification with
+        // RedirectURL = cancel URL). A shopper who just navigates away is cancelled by Opayo's Transaction Monitor after
+        // about 15 minutes, so the old page may be payable until then. No documented call aborts an unpaid PAYMENT
+        // transaction (Opayo Server Integration and Protocol Guidelines 3.00).
+        public override Task CloseOpenPaymentAsync(PaymentProviderContext<OpayoSettings> ctx, CancellationToken cancellationToken = default)
+            => Task.CompletedTask;
+
         public override async Task<PaymentFormResult> GenerateFormAsync(PaymentProviderContext<OpayoSettings> ctx, CancellationToken cancellationToken = default)
         {
             var form = new PaymentForm(ctx.Urls.CancelUrl, PaymentFormMethod.Post);
