@@ -101,7 +101,7 @@ namespace Umbraco.Commerce.PaymentProviders.Opayo.Api
                 ? uri.GetLeftPart(UriPartial.Path)
                 : "(unknown)";
 
-        private Dictionary<string, string> GetFields(string response)
+        internal static Dictionary<string, string> GetFields(string response)
         {
             return response.Split(
                 Environment.NewLine.ToCharArray(), StringSplitOptions.RemoveEmptyEntries)
