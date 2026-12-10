@@ -29,7 +29,7 @@
   </PropertyGroup>
   <!-- Package validation -->
   <PropertyGroup>
-    <EnablePackageValidation>false</EnablePackageValidation>
+    <EnablePackageValidation>true</EnablePackageValidation>
     <!-- Re-enable with the 19.0.0 baseline once 19.0.0 is on NuGet -->
     <!-- <PackageValidationBaselineVersion>19.0.0</PackageValidationBaselineVersion> -->
     <EnableStrictModeForCompatibleFrameworksInPackage>true</EnableStrictModeForCompatibleFrameworksInPackage>
